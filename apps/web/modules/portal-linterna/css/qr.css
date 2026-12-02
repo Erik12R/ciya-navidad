@@ -1,0 +1,45 @@
+.trivia-option { width: 100%; text-align: left; margin-bottom: 0.55rem; }
+.trivia-option.correct { border-color: var(--green); background: var(--green-soft); }
+.trivia-option.wrong { border-color: var(--red); background: var(--red-soft); }
+
+.route-hero p, .qr-story p { max-width: 58ch; color: var(--muted); }
+.route-hero .feature-icon { margin-bottom: .5rem; }
+.section-links { display: flex; flex-wrap: wrap; gap: .4rem; }
+.section-links a { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .7rem; color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 10px; }
+.section-links a:hover { border-color: var(--gold); }
+.route-shortcuts { display: flex; flex-wrap: wrap; gap: .55rem; padding-top: 0; }
+.route-shortcuts .btn { flex: 1; text-align: center; font-size: .85rem; }
+.qr-story { min-width: 0; }
+.qr-story h1 { font-size: clamp(1.75rem, 5vw, 2.65rem); }
+.qr-story .qr-message { color: var(--text); font-size: clamp(1.15rem, 3vw, 1.55rem); }
+.qr-story .btn.ghost { margin-top: .8rem; }
+.qr-story .trivia-option { min-height: 48px; justify-content: flex-start; overflow-wrap: anywhere; }
+.trivia-option span { display: grid; place-items: center; flex: 0 0 1.6rem; aspect-ratio: 1; border-radius: 6px; background: var(--panel-strong); color: var(--primary); }
+.qr-story.gold-view { border-color: #d9b467; }
+.gold-credential {
+  width: fit-content;
+  max-width: 100%;
+  margin-block: 1rem;
+  padding: .75rem 1rem;
+  border: 1px solid #d9b467;
+  border-radius: var(--radius);
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+.gold-credential > span { font-weight: 700; }
+.gold-code {
+  display: block;
+  font: inherit;
+  font-size: clamp(1.35rem, 6vw, 2.25rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .05em;
+  overflow-wrap: anywhere;
+}
+
+.qr-message-card { display: flex; flex-direction: column; justify-content: space-between; gap: .9rem; }
+.qr-code-box { display: flex; flex-direction: column; align-items: center; gap: .45rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.qr-svg { width: min(160px, 100%); height: auto; border-radius: 10px; border: 1px solid var(--line); background: #ffffff; display: block; }
+.qr-scan-hint { font-size: .78rem; color: var(--muted); text-align: center; }
+.qr-meme-media { margin: 0; }
+.qr-meme-media img { width: 100%; max-width: 520px; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); }

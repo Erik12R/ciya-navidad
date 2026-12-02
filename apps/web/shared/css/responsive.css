@@ -1,0 +1,96 @@
+@media (max-width: 920px) {
+  .grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage-grid { grid-template-columns: 1fr; }
+  .topbar-inner { gap: .55rem; }
+  .brand-mark { width: clamp(4.25rem, 12vw, 6rem); }
+  .brand-title { flex-wrap: wrap; font-size: clamp(.9rem, 2vw, 1.05rem); white-space: normal; }
+  .nav-links a { padding-inline: .42rem; }
+  .nav-links .material-symbols-outlined { display: none; }
+}
+
+@media (max-width: 760px) {
+  .container { padding-top: 1rem; }
+  html:has(.nav-links:not([hidden])) { scroll-padding-bottom: calc(var(--navigation-height) + env(safe-area-inset-bottom) + .5rem); }
+  body:has(.nav-links:not([hidden])) { padding-bottom: calc(var(--navigation-height) + env(safe-area-inset-bottom)); }
+  .nav-links {
+    position: fixed;
+    inset: auto 0 0;
+    justify-content: center;
+    gap: 0;
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+  }
+  .nav-links a {
+    flex: 1;
+    flex-direction: column;
+    gap: .24rem;
+    max-width: 8rem;
+    min-width: 0;
+    min-height: var(--navigation-height);
+    padding-inline: .15rem;
+    border-radius: 0;
+    font-size: .72rem;
+  }
+  .nav-links a:focus-visible { outline-offset: -4px; }
+  .nav-links a.active { background: var(--panel); }
+  .nav-links:has(> .session-return) {
+    padding: .4rem max(.75rem, env(safe-area-inset-right))
+      calc(.4rem + env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left));
+    background: var(--surface-gradient);
+  }
+  .nav-links .session-return {
+    flex-direction: row;
+    max-width: 28rem;
+    min-height: calc(var(--navigation-height) - .8rem);
+    padding-inline: .7rem;
+    font-size: .85rem;
+  }
+  .site-logout { width: 44px; min-width: 44px; }
+  .site-logout .logout-label { display: none; }
+  .site-actions { flex: none; gap: .25rem; }
+  .nav-links .material-symbols-outlined { display: inline-block; font-size: 1.35rem; }
+  body:has(.nav-links:not([hidden])) .toast-box { bottom: calc(var(--navigation-height) + env(safe-area-inset-bottom) + .6rem); }
+  :is(.portal-page, .route-page, .schedule-page, .access-page) .topbar .sync-pill { display: none; }
+  :is(.reception-page, .admin-page, .stage-page) .site-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: calc(88px + .25rem);
+  }
+  :is(.reception-page, .admin-page, .stage-page) .sync-pill {
+    order: 1;
+    max-width: 100%;
+    padding: .23rem .35rem;
+    font-size: .65rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: .9rem; }
+  .row .btn { flex: 1 1 auto; }
+  th, td { padding: .5rem .55rem; }
+  .form-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .table-stack { border: 0; overflow: visible; }
+  .table-stack table, .table-stack tbody { display: block; }
+  .table-stack thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .table-stack tbody tr { display: block; padding: .3rem .65rem; margin-bottom: .5rem; border: 1px solid var(--line); border-radius: .6rem; }
+  .table-stack td { display: grid; grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr); gap: .35rem; padding: .35rem 0; white-space: normal; overflow-wrap: anywhere; border: 0; }
+  .table-stack .table-label { display: inline; color: var(--muted); font-size: .8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .card-link { transition: none; }
+}
+
+@media print {
+  body { padding-bottom: 0 !important; background: #fff; color: #000; }
+  body::after, .site-snow { display: none; }
+  .topbar, .footer, .btn, .pin-overlay, .toast-box, .route-shortcuts { display: none !important; }
+  .card, .hero, .event-hero { border-color: #aaa; box-shadow: none; background: #fff; color: #000; }
+  .print-only { display: block; }
+  .route-page .card-link::after { content: attr(href); font-size: .8rem; }
+}
